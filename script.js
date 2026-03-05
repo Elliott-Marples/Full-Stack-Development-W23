@@ -1,5 +1,5 @@
 // Main
-useMultipleCallbacks();
+usePromise();
 
 // ── Task 1 - Callbacks recap ──
 function useCallback() {
@@ -57,4 +57,24 @@ function useMultipleCallbacks() {
             });
         });
     });
+}
+
+// ── Task 4 - Creating and using a Promise ──
+function usePromise() {
+    const myPromise = new Promise((resolve, reject) => {
+        const success = true;
+        setTimeout(() => {
+            if (success) {
+                resolve("Operation completed successfully!");
+            } else {
+                reject("Something went wrong.");
+            }
+        }, 1500);
+    });
+
+    myPromise
+        .then(result => console.log("Success:", result))
+        .catch(error => console.log("Error:", error));
+
+    console.log("Promise created - waiting for result...");
 }
